@@ -1,0 +1,27 @@
+scikit-image >= 0.25.2
+scikit-learn >= 1.7.1
+jupyterlab-spellchecker
+jupyterlab-a11y-checker
+ipympl
+neuropythy
+k3d
+ipyvolume
+
+# Scientific and development tools available in the base environment.
+xarray
+netCDF4
+mpi4py
+jax
+pytest
+pytest-cov
+uv
+poetry
+hatch
+ruff
+mypy
+
+# immlib/pcollections 1.x are installed from these public GitHub revisions.
+# PyPI's default releases use the 0.x API; adjust the pins if you develop
+# against a different branch.
+pcollections @ git+https://github.com/noahbenson/pcollections.git@41d06c866b425e55851f6f2ea92797ec424b4d4e
+immlib @ git+https://github.com/noahbenson/immlib.git@77dd4190267abf68f7f0f26c2500ba147e7ec6a1

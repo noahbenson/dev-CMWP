@@ -1,0 +1,44 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+.DS_Store
+
+# Python / notebook detritus
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+jupyter/claude-launcher-extension/node_modules/
+jupyter/claude-launcher-extension/lib/
+jupyter/claude-launcher-extension/claude_launcher/
+
+# Shared host/container files; contents stay local unless explicitly unignored.
+/share/*
+!/share/README.md
+
+# JupyterLab Unix socket; only the README is tracked.
+/sock/*
+!/sock/README.md
+
+# Claude session caches (transcripts under sessions/claude/projects/ are
+# intentionally not ignored; the user decides what to commit).
+sessions/claude/skills/
+sessions/claude/sessions/
+sessions/claude/.last-cleanup
+sessions/claude/.claude.json
+sessions/claude/CLAUDE.md
+sessions/claude/cache/
+sessions/claude/statsig/
+sessions/claude/logs/
+sessions/claude/file-history/
+sessions/claude/shell-snapshots/
+sessions/claude/paste-cache/
+sessions/claude/image-cache/
+sessions/claude/todos/
+sessions/claude/debug/
+sessions/claude/plans/
+sessions/claude/backups/
+sessions/claude/session-env/
+sessions/claude/usage-data/
+sessions/claude/plugins/
+sessions/claude/.credentials.json
