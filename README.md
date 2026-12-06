@@ -119,6 +119,9 @@ dependencies on the host.
    automatically reconnecting or restarting Claude. Close the tab to end the
    session. The new-window launcher behaves the same way.
 
+   On macOS, Option is treated as the Meta key in both Claude terminal views
+   and the JupyterLab terminal, so Option-B/Option-F navigate by word.
+
    You can also open any Jupyter terminal and run `claude`. The terminal
    launcher command remains available in the command palette as a fallback;
    it uses `exec claude`, so the terminal tab closes when Claude exits.
@@ -187,6 +190,16 @@ and captions, one H1 and unskipped headings, high-contrast/colorblind-safe
 plots, and no color-only encoding. `AGENT_JUPYTER_HIGHCONTRAST=1` is useful for
 checking the rendered theme.
 
+### Claude Code theme
+
+Claude Code uses the custom **High Contrast Black** theme from
+`jupyter/themes/high-contrast-black.json`, based on the ANSI palette with a
+black terminal background. The entrypoint copies it into
+`$CLAUDE_CONFIG_DIR/themes/` and selects it when the session theme is unset,
+`dark`, or `auto`; a custom or light theme you selected is preserved. Both ttyd
+views use the dark xterm theme, and the JupyterLab terminal uses its black dark
+theme.
+
 ### Status line
 
 Claude Code shows the current model and estimated session spend in the status
@@ -197,7 +210,9 @@ follows `CLAUDE_MODEL_NAME`. The spend is Claude Code's local estimate, not a
 Fireworks invoice.
 
 After changing `Dockerfile`, `requirements.txt`, or a build override, rebuild
-with `bin/agent-start --build`.
+with `bin/agent-start --build`. After a separate `docker compose build`,
+run `bin/agent-start` to recreate containers when the image changed;
+`docker compose restart` reuses the existing containers.
 
 ## Configuration
 
