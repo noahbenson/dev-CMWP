@@ -18,6 +18,9 @@ services:
       - "./sock:/sock:z"
       # Claude Code's persistent config, settings, and transcripts.
       - "./sessions:/sessions:z"
+      # A FreeSurfer directory for playing around with and testing meshes and
+      # images during development.
+      - "${SUBJECTS_DIR:-/Users/nben/Data/FreeSurfer}:/freesurfer:ro"
       # Submodule gitdirs: resolves the relative `gitdir:` pointers in
       # work/<name>/.git. Only submodule metadata is exposed.
       - type: bind
