@@ -105,8 +105,8 @@ dependencies on the host.
    ```
 
    The first start builds the image; later starts reuse it. `agent-start`
-   prints the JupyterLab URL, or the Unix socket forwarding instructions in
-   sock mode. Always use `bin/agent-start`: plain `docker compose up` cannot
+   prints the Jupyter URL and login token, or the Unix socket forwarding
+   instructions in sock mode. Always use `bin/agent-start`: plain `docker compose up` cannot
    choose between TCP and socket mode and exits with instructions.
 
 5. Open the printed URL and use Jupyter. In sock mode, follow the printed
@@ -114,6 +114,10 @@ dependencies on the host.
    - **Claude Code (JupyterLab Tab)** opens the Claude terminal UI in a
      JupyterLab tab.
    - **Claude Code (New Window)** opens the same UI in a new browser tab.
+
+   Exiting Claude with `/exit` leaves the terminal log in the tab without
+   automatically reconnecting or restarting Claude. Close the tab to end the
+   session. The new-window launcher behaves the same way.
 
    You can also open any Jupyter terminal and run `claude`. The terminal
    launcher command remains available in the command palette as a fallback;
@@ -123,7 +127,7 @@ dependencies on the host.
 
 | Command | What it does |
 |---|---|
-| `bin/agent-start` | Build if needed, start the containers, and print the Jupyter URL or Unix socket forwarding instructions. |
+| `bin/agent-start` | Build if needed, start the containers, and print the Jupyter URL/token or Unix socket forwarding instructions. |
 | `bin/agent-status` | Show container status and reprint the connection details. |
 | `bin/agent-stop` | Stop and remove the containers. |
 | `bin/agent-claude` | Open Claude Code in a terminal in the container. |
@@ -142,6 +146,8 @@ The launcher groups its entries into three rows:
 
 JupyterLab starts with the right sidebar collapsed. Open it from the activity
 bar when needed; the installed accessibility checker is still available there.
+The Agent entries use the original CC0 terminal/spark icon in
+`jupyter/claude-icon.svg`.
 
 Claude Code edits and commits the project under `/work`. The agent is
 instructed not to manage the outer repository or `sessions/`. Commit the outer
